@@ -1,0 +1,58 @@
+import type { BodyPosition, CelestialBody, DistanceResult, SimulationState } from "../types.js";
+interface SimulatorOptions {
+    canvas: HTMLCanvasElement;
+    bodies: readonly CelestialBody[];
+    initialTimeScaleDaysPerSecond?: number;
+    onFrame?: (positions: readonly BodyPosition[], state: SimulationState) => void;
+    onError?: (message: string) => void;
+}
+export declare class SolarSystemSimulator {
+    private readonly canvas;
+    private readonly context;
+    private readonly bodies;
+    private readonly onFrame;
+    private readonly onError;
+    private readonly stars;
+    private readonly resizeObserver;
+    private animationFrameId;
+    private elapsedDays;
+    private isPaused;
+    private lastTimestamp;
+    private timeScaleDaysPerSecond;
+    private width;
+    private height;
+    private hoveredBodyId;
+    private positions;
+    constructor(options: SimulatorOptions);
+    start(): void;
+    destroy(): void;
+    setTimeScale(daysPerSecond: number): void;
+    setPaused(isPaused: boolean): void;
+    getState(): SimulationState;
+    getBodies(): readonly CelestialBody[];
+    getDistanceBetween(fromId: string, toId: string): DistanceResult;
+    private readonly animate;
+    private resize;
+    private calculatePositions;
+    private resolveOrbitalPeriodDays;
+    private draw;
+    private drawBackground;
+    private drawOrbits;
+    private drawBodies;
+    private drawBody;
+    private drawSun;
+    private drawSaturnRings;
+    private drawRotationMarker;
+    private drawLabel;
+    private handlePointerMove;
+    private readonly handlePointerLeave;
+    private findPosition;
+    private getOrbitRadiusPixels;
+    private getBodyRadiusPixels;
+    private getCenter;
+    private createStars;
+    private roundRect;
+    private degreesToRadians;
+    private reportError;
+}
+export {};

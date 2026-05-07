@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema Solar a escala</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./dist/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="stage" aria-label="Simulador del Sistema Solar">
+        <header class="stage-header">
+          <div>
+            <h1>Sistema Solar</h1>
+            <p id="elapsed-time">Día 0.0</p>
+          </div>
+          <div class="scale-chip">Escala logarítmica</div>
+        </header>
+        <canvas id="solar-canvas" aria-label="Órbitas planetarias en tiempo real"></canvas>
+        <p id="app-error" class="app-error" role="alert" hidden></p>
+      </main>
+
+      <aside class="control-panel" aria-label="Controles de simulación">
+        <section class="control-section">
+          <h2>Tiempo</h2>
+          <div class="field-row">
+            <label for="time-speed">Velocidad</label>
+            <output id="time-speed-output" for="time-speed">120 días/s</output>
+          </div>
+          <input id="time-speed" type="range" min="0" max="4000" step="10" value="120" />
+          <button id="pause-toggle" type="button" aria-pressed="false">Pausar</button>
+        </section>
+
+        <section class="control-section">
+          <h2>Distancia actual</h2>
+          <label for="from-body">Origen</label>
+          <select id="from-body"></select>
+
+          <label for="to-body">Destino</label>
+          <select id="to-body"></select>
+
+          <output id="distance-output" class="distance-output">Selecciona dos cuerpos.</output>
+        </section>
+
+        <section class="control-section">
+          <h2>Ficha técnica</h2>
+          <label for="body-inspector">Cuerpo celeste</label>
+          <select id="body-inspector"></select>
+          <dl id="body-details" class="body-details"></dl>
+        </section>
+      </aside>
+    </div>
+  </body>
+</html>
